@@ -5,7 +5,7 @@ A simulation of a Multi-Cloud Load Balancer built using Python and Flask.
 ## 🔧 Tech Stack
 - Python
 - Flask
-- HTML / CSS / JavaScript
+- HTML / CSS 
 - Chart.js
 
 ## 📌 Features
