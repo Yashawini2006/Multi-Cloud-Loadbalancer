@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi Cloud Load Balancer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="header">
+        <h1>☁️ Multi-Cloud Load Balancer Simulation</h1>
+        <p>Real-time traffic distribution across AWS, Azure & Google Cloud</p>
+    </div>
+
+    <div class="cloud-cards">
+
+        <div class="card" id="card-AWS">
+            <div class="cloud-logo">🟠</div>
+            <h2>AWS</h2>
+            <div class="status-badge online" id="status-AWS">🟢 Online</div>
+            <div class="load-label">Current Load</div>
+            <div class="load-bar-bg">
+                <div class="load-bar" id="bar-AWS" style="width:0%"></div>
+            </div>
+            <div class="load-percent" id="percent-AWS">0%</div>
+            <div class="requests-count">Requests: <span id="req-AWS">0</span></div>
+            <button class="crash-btn" onclick="crashServer('AWS')">💥 Crash AWS</button>
+            <button class="recover-btn" onclick="recoverServer('AWS')">🔄 Recover AWS</button>
+        </div>
+
+        <div class="card" id="card-Azure">
+            <div class="cloud-logo">🔵</div>
+            <h2>Azure</h2>
+            <div class="status-badge online" id="status-Azure">🟢 Online</div>
+            <div class="load-label">Current Load</div>
+            <div class="load-bar-bg">
+                <div class="load-bar" id="bar-Azure" style="width:0%; background:#0078D4"></div>
+            </div>
+            <div class="load-percent" id="percent-Azure">0%</div>
+            <div class="requests-count">Requests: <span id="req-Azure">0</span></div>
+            <button class="crash-btn" onclick="crashServer('Azure')">💥 Crash Azure</button>
+            <button class="recover-btn" onclick="recoverServer('Azure')">🔄 Recover Azure</button>
+        </div>
+
+        <div class="card" id="card-Google Cloud">
+            <div class="cloud-logo">🟢</div>
+            <h2>Google Cloud</h2>
+            <div class="status-badge online" id="status-Google Cloud">🟢 Online</div>
+            <div class="load-label">Current Load</div>
+            <div class="load-bar-bg">
+                <div class="load-bar" id="bar-Google Cloud" style="width:0%; background:#34A853"></div>
+            </div>
+            <div class="load-percent" id="percent-Google Cloud">0%</div>
+            <div class="requests-count">Requests: <span id="req-Google Cloud">0</span></div>
+            <button class="crash-btn" onclick="crashServer('Google Cloud')">💥 Crash Google</button>
+            <button class="recover-btn" onclick="recoverServer('Google Cloud')">🔄 Recover Google</button>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button class="send-btn" onclick="sendRequest()">📤 Send 1 Request</button>
+        <button class="send-btn" onclick="sendMultiple()">🚀 Send 10 Requests</button>
+        <button class="recover-all-btn" onclick="recoverAll()">✅ Recover All</button>
+    </div>
+
+    <!-- GRAPHS SECTION -->
+    <div class="graphs-section">
+
+        <div class="graph-box">
+            <h3>📈 Live Load Over Time</h3>
+            <canvas id="lineChart"></canvas>
+        </div>
+
+        <div class="graph-box">
+            <h3>🥧 Request Distribution</h3>
+            <canvas id="pieChart"></canvas>
+        </div>
+
+    </div>
+
+    <div class="log-box">
+        <h3>📋 Request Log</h3>
+        <div id="log"></div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
