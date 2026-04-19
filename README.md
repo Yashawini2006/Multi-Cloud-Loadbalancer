@@ -31,4 +31,4 @@ python loadbalancer.py
 Open dashboard/index.html in Chrome
 
 ## 👨‍💻 Developed By
-[Your Name] — 2nd Year Cloud Computing Student
+Yashawini
